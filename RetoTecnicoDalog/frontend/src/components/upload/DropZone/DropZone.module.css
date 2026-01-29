@@ -1,0 +1,24 @@
+.dropZone {
+  position: relative;
+  height: 190px;
+  border: 2px dashed rgba(140, 160, 255, 0.45);
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 15px;
+  padding: 3px;
+  background: radial-gradient(
+    circle at top,
+    rgba(90, 110, 255, 0.15),
+    rgba(20, 24, 60, 0.35)
+  );
+  cursor: pointer;
+  transition: all 0.35s ease;
+}
+
+.dropzone:hover {
+  border-color: #6fa3ff;
+  box-shadow: 0 0 35px rgba(111, 163, 255, 0.45);
+}

@@ -1,0 +1,14 @@
+.row {
+  transition: background 0.3s, transform 0.2s;
+}
+
+.row:hover {
+      background: linear-gradient(#2a2d50d9, #000000e6);
+  transform: scale(1.01);
+}
+
+.row td {
+  padding: 14px 12px;
+  text-align: center;
+}
+
