@@ -1,36 +1,29 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
-
 ## Getting Started
 
-First, run the development server:
-
+1. First, run the development server:
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
+2. Open (http://localhost:3000) with your browser to see the result.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+3. Brief explanation of architectural decisions and patterns used
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- Feature-based / component-based structure: Components are grouped by responsibility (reports, upload, ui), which improves navigation, maintainability, and reusability.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- TypeScript and strong typing (types/report.ts): Clear data contracts (e.g., Report) help prevent runtime errors and improve developer confidence through compile-time checks.
 
-## Learn More
+- CSS Modules: Styles are scoped per component, preventing CSS leakage and making refactoring safer and more predictable.
 
-To learn more about Next.js, take a look at the following resources:
+- Custom hooks (useMockUpload): Encapsulate side effects and business logic (upload simulation), cleanly separating UI concerns from application logic.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- Zustand (useUploadStore): A lightweight global state solution used to share upload progress and status without prop drilling or heavy Context API usage.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- Presentational vs container components: ReportList and ReportRow are presentational components, while UploadPanel orchestrates the upload flow (dependency injection by passing the upload handler to DropZone).
 
-## Deploy on Vercel
+- Unidirectional data flow: Data flows upward through props and callbacks (onNewReport), ensuring predictable and easy-to-debug state changes.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- Explicit state management (idle / loading / success / error): Provides deterministic UI behavior and improves accessibility through clear user feedback (aria-live regions and status messages).
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Mocking and side-effect isolation: useMockUpload enables development and testing without a real backend, ensuring clean separation between effects and UI.
+
+4. For files larger than 1GB, the system should transition to a chunked, resumable upload architecture with direct uploads to distributed storage, asynchronous processing, and advanced UX feedback.
